@@ -1,4 +1,4 @@
-import { ArrowUpRight, Check, ChevronLeft, ChevronRight, Dribbble, Instagram, Menu, Twitter, X } from 'lucide-react';
+import { ArrowUpRight, Check, ChevronLeft, ChevronRight, Dribbble, Instagram, Menu, Twitter, X, Star, Clock, Banknote, ShieldCheck, Building, MapPin, Briefcase, Phone } from 'lucide-react';
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, useScroll, useTransform, useMotionValue, animate, AnimatePresence, useSpring } from 'framer-motion';
 import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet';
@@ -62,7 +62,7 @@ const Preloader = () => {
               transition={{ duration: 1.2, ease: [0.76, 0, 0.24, 1], delay: 0.2 }}
               className="text-[12vw] leading-[0.75] font-serif font-light text-brand-accent tracking-[0.05em]"
             >
-              DEUS
+              PRISM
             </motion.div>
           </div>
           <div className="w-64 h-[1px] bg-brand-border overflow-hidden relative">
@@ -81,7 +81,7 @@ const Preloader = () => {
 
 // Fix for default marker icon in react-leaflet
 const createCustomIcon = (isActive: boolean) => {
-  return new L.divIcon({
+  return L.divIcon({
     className: 'bg-transparent border-none overflow-visible',
     html: `<div style="transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); transform-origin: bottom center; transform: scale(${isActive ? 1.25 : 1}); filter: ${isActive ? 'drop-shadow(0 0 12px rgba(242,125,38,0.8))' : 'drop-shadow(0 2px 4px rgba(0,0,0,0.5))'}; opacity: ${isActive ? 1 : 0.8}; cursor: pointer;" class="hover:opacity-100 hover:scale-110">
              <img src="https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-${isActive ? 'orange' : 'grey'}.png" style="width: 25px; height: 41px; display: block;" />
@@ -103,7 +103,7 @@ const Logo = () => (
       <path d="M7 7l10 10" />
       <path d="M17 7L7 17" />
     </svg>
-    <span className="text-[10px] tracking-[0.3em] font-serif text-brand-accent uppercase mt-1">Deus</span>
+    <span className="text-[10px] tracking-[0.3em] font-serif text-brand-accent uppercase mt-1">Prism</span>
   </div>
 );
 
@@ -253,7 +253,7 @@ const Hero = () => {
           transition={{ duration: 1, ease: [0.16, 1, 0.3, 1], delay: 0.2 }}
           className="text-6xl md:text-8xl lg:text-[130px] leading-[0.9] font-serif font-light text-brand-accent uppercase tracking-tight mb-8"
         >
-          Your Dream House
+          Building Your Dreams Into Reality
         </motion.h1>
         <motion.p
           initial={{ opacity: 0, y: 30 }}
@@ -261,14 +261,16 @@ const Hero = () => {
           transition={{ duration: 1, ease: [0.16, 1, 0.3, 1], delay: 0.4 }}
           className="text-[10px] md:text-xs text-brand-muted tracking-[0.2em] uppercase max-w-2xl mb-12 leading-relaxed"
         >
-          Discover unparalleled elegance in our custom-designed luxury country homes and estates
+          Reliable construction & real estate services in Hyderabad
         </motion.p>
         <motion.div
+          className="flex gap-4"
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, ease: [0.16, 1, 0.3, 1], delay: 0.6 }}
         >
-          <Button>Start a Project</Button>
+          <Button onClick={() => window.location.href = 'tel:7306063147'}>Call Now</Button>
+          <Button variant="solid" onClick={() => document.getElementById('contacts')?.scrollIntoView({ behavior: 'smooth' })}>Get a Quote</Button>
         </motion.div>
       </div>
 
@@ -279,8 +281,8 @@ const Hero = () => {
         className="relative z-20 mt-auto pt-32 grid grid-cols-1 md:grid-cols-3 gap-12 max-w-3xl"
       >
         <div>
-          <div className="text-4xl font-serif font-light text-brand-accent mb-2"><AnimatedNumber value={22} /></div>
-          <div className="text-[9px] tracking-[0.2em] text-brand-muted uppercase leading-relaxed">Years we have been building the houses</div>
+          <div className="text-4xl font-serif font-light text-brand-accent mb-2"><AnimatedNumber value={1} /></div>
+          <div className="text-[9px] tracking-[0.2em] text-brand-muted uppercase leading-relaxed">Year of Experience</div>
         </div>
         <div>
           <div className="text-4xl font-serif font-light text-brand-accent mb-2"><AnimatedNumber value={54} /></div>
@@ -301,94 +303,43 @@ const Hero = () => {
   );
 };
 
-const ReadyToBuy = () => (
-  <section id="cases" className="py-24 px-8 md:px-16 lg:px-24 border-t border-brand-border">
-    <SectionHeading title="Ready to Buy" />
-
-    <div className="relative group">
-      <div className="aspect-[21/9] overflow-hidden relative">
-        <img
-          src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?ixlib=rb-4.0.3&auto=format&fit=crop&w=2053&q=80"
-          alt="House Name"
-          className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-          referrerPolicy="no-referrer"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-brand-bg via-transparent to-transparent opacity-80" />
-      </div>
-
-      <div className="absolute bottom-0 left-0 right-0 p-8 md:p-12 flex items-end justify-between">
-        <div>
-          <div className="text-[10px] tracking-[0.2em] text-brand-muted mb-4">01/05</div>
-          <div className="flex items-center space-x-6">
-            <h3 className="text-3xl md:text-5xl font-serif font-light text-white uppercase tracking-wide">House Name</h3>
-            <Button variant="icon"><ArrowUpRight size={18} strokeWidth={1.5} /></Button>
-          </div>
+const Services = () => (
+  <section id="services" className="py-24 px-8 md:px-16 lg:px-24 border-t border-brand-border">
+    <SectionHeading title="Our Services" />
+    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 text-center md:text-left">
+      {[
+        { icon: Building, title: "Residential Construction", desc: "Building your dream home with top quality structure and materials." },
+        { icon: MapPin, title: "Commercial Construction", desc: "Creating powerful, functional commercial spaces for modern business needs." },
+        { icon: Briefcase, title: "Contracting Services", desc: "Full-scale contracting management ensuring projects finish on time." },
+        { icon: ShieldCheck, title: "Concrete & Structural", desc: "Strong foundations and precise structural work to last generations." }
+      ].map((service, idx) => (
+        <div key={idx} className="bg-brand-surface border border-brand-border p-8 hover:border-brand-accent transition-colors group flex flex-col items-center md:items-start">
+          <service.icon size={32} strokeWidth={1.5} className="text-brand-accent mb-6 group-hover:scale-110 transition-transform" />
+          <h3 className="text-xl font-serif font-light text-white uppercase mb-4">{service.title}</h3>
+          <p className="text-[10px] text-brand-muted tracking-[0.2em] uppercase leading-relaxed">{service.desc}</p>
         </div>
-
-        <div className="text-right space-y-2 text-[10px] tracking-[0.2em] text-brand-muted uppercase">
-          <div>80M2</div>
-          <div>Bathroom: 1</div>
-          <div>Living Room: 2</div>
-        </div>
-      </div>
-
-      <div className="absolute top-1/2 -translate-y-1/2 left-8 right-8 flex justify-between opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-        <button className="text-brand-muted hover:text-brand-accent hover:scale-110 hover:drop-shadow-[0_0_8px_rgba(242,125,38,0.5)] transition-all duration-300"><ChevronLeft size={32} strokeWidth={1} /></button>
-        <button className="text-brand-muted hover:text-brand-accent hover:scale-110 hover:drop-shadow-[0_0_8px_rgba(242,125,38,0.5)] transition-all duration-300"><ChevronRight size={32} strokeWidth={1} /></button>
-      </div>
+      ))}
     </div>
   </section>
 );
 
-const HowWeWork = () => {
-  const ref = useRef(null);
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start end", "end start"]
-  });
-  const y = useTransform(scrollYProgress, [0, 1], ["-20%", "20%"]);
-
+const WhyChooseUs = () => {
   return (
-    <section ref={ref} id="projects" className="py-24 px-8 md:px-16 lg:px-24 border-t border-brand-border relative overflow-hidden">
-      {/* Blueprint Background */}
-      <motion.div style={{ y }} className="absolute inset-0 -top-[20%] -bottom-[20%] opacity-5 pointer-events-none flex items-center justify-center will-change-transform transform-gpu">
-        <svg viewBox="0 0 100 100" className="w-full h-full" preserveAspectRatio="none">
-          <path d="M10,50 L90,50 M50,10 L50,90 M20,20 L80,20 L80,80 L20,80 Z" stroke="currentColor" strokeWidth="0.5" fill="none" />
-          <path d="M30,30 L70,30 L70,70 L30,70 Z" stroke="currentColor" strokeWidth="0.5" fill="none" />
-        </svg>
-      </motion.div>
-
-      <SectionHeading
-        title="How We Work"
-        subtitle="Want a unique solution? Our specialists will help you from start to finish"
-      />
-
-      <div className="relative z-10 max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-x-24 gap-y-16">
-        <div className="text-left max-w-sm">
-          <div className="text-3xl font-serif font-light text-brand-accent mb-4">01</div>
-          <h4 className="text-sm tracking-widest uppercase text-white mb-4">House Project Development</h4>
-          <p className="text-[10px] text-brand-muted leading-relaxed uppercase tracking-[0.2em]">We will develop a house project for you taking into account your requests. Let's evaluate an existing project</p>
-        </div>
-        <div className="text-right max-w-sm ml-auto mt-24">
-          <div className="text-3xl font-serif font-light text-brand-accent mb-4">02</div>
-          <h4 className="text-sm tracking-widest uppercase text-white mb-4">Selection of Materials</h4>
-          <p className="text-[10px] text-brand-muted leading-relaxed uppercase tracking-[0.2em]">The choice of materials determines the warmth and strength of the building. We will find the best solution for you</p>
-        </div>
-        <div className="text-left max-w-sm">
-          <div className="text-3xl font-serif font-light text-brand-accent mb-4">03</div>
-          <h4 className="text-sm tracking-widest uppercase text-white mb-4">Configuration</h4>
-          <p className="text-[10px] text-brand-muted leading-relaxed uppercase tracking-[0.2em]">How many floors do you want? Do you need a basement and attic? How many baths should there be in a room? We will help you decide</p>
-        </div>
-        <div className="text-right max-w-sm ml-auto mt-24">
-          <div className="text-3xl font-serif font-light text-brand-accent mb-4">04</div>
-          <h4 className="text-sm tracking-widest uppercase text-white mb-4">Legal Process</h4>
-          <p className="text-[10px] text-brand-muted leading-relaxed uppercase tracking-[0.2em]">We will help you purchase a plot. Our lawyers will help you with the registration.</p>
-        </div>
-        <div className="text-left max-w-sm">
-          <div className="text-3xl font-serif font-light text-brand-accent mb-4">FINAL</div>
-          <h4 className="text-sm tracking-widest uppercase text-white mb-4">Delivery of the Project</h4>
-          <p className="text-[10px] text-brand-muted leading-relaxed uppercase tracking-[0.2em]">We will help you settle in a new place</p>
-        </div>
+    <section id="trust" className="py-24 px-8 md:px-16 lg:px-24 border-t border-brand-border relative overflow-hidden">
+      <SectionHeading title="Why Choose Us" subtitle="Building trust with every project we undertake" align="left" />
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 max-w-6xl mx-auto mt-16">
+        {[
+          { icon: Star, title: "High Quality Construction", desc: "Highest standards of materials and craftsmanship." },
+          { icon: Clock, title: "On-Time Project Delivery", desc: "We complete our projects within the committed timeframes." },
+          { icon: Banknote, title: "Cost Effective Solutions", desc: "Best value for your investments without compromising quality." },
+          { icon: ShieldCheck, title: "Trusted by Clients", desc: "A 5.0 Star rated reliability and transparency in every step." },
+        ].map((item, idx) => (
+          <div key={idx} className="border-l border-brand-accent pl-6 py-2">
+            <item.icon size={32} className="text-brand-accent mb-6" strokeWidth={1.5} />
+            <h4 className="text-sm font-serif text-white uppercase tracking-widest mb-3">{item.title}</h4>
+            <p className="text-[9px] text-brand-muted tracking-[0.2em] uppercase leading-relaxed">{item.desc}</p>
+          </div>
+        ))}
       </div>
     </section>
   );
@@ -465,29 +416,16 @@ const Reviews = () => {
 
   const reviews = [
     {
-      text: "Guys are generally guys. They did everything quickly and well. The house is warm and cozy",
-      name: "Name Lastname",
-      avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?ixlib=rb-4.0.3&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80",
-      images: [
-        "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80",
-        "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80",
-        "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80"
-      ]
-    },
-    {
-      text: "Best houses. These guys know their stuff. Everything was built very quickly. Helped with the move with legal issues.",
-      name: "Name Lastname",
-      avatar: "https://images.unsplash.com/photo-1599566150163-29194dcaad36?ixlib=rb-4.0.3&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80",
+      text: "Got fabulous experience with Prism team. Project finished on time, cost effective with quality.",
+      name: "Customer Review",
+      avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=facearea&facepad=2&w=256&h=256&q=80",
       images: []
     },
     {
-      text: "Guys are generally guys. They did everything quickly and well. The house is warm and cozy. Best houses. These guys know their stuff. Everything was built very quickly. Helped with the move with legal issues.",
-      name: "Name Lastname",
-      avatar: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80",
-      images: [
-        "https://images.unsplash.com/photo-1600566753086-00f18efc2291?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80",
-        "https://images.unsplash.com/photo-1600585154526-990dced4ea0d?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80"
-      ]
+      text: "Quality is very good. Congratulations to the team.",
+      name: "Customer Review",
+      avatar: "https://images.unsplash.com/photo-1599566150163-29194dcaad36?auto=format&fit=facearea&facepad=2&w=256&h=256&q=80",
+      images: []
     }
   ];
 
@@ -613,16 +551,13 @@ const Reviews = () => {
 };
 
 const Contacts = () => {
-  const mapCenter = [42.3601, -71.0942]; // Cambridge/Boston
+  const mapCenter = [17.4023, 78.4830]; // Himayatnagar, Hyderabad
   const [activeLocationId, setActiveLocationId] = useState<number | null>(1);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
 
   const locations = [
-    { id: 1, pos: [42.3601, -71.0942], title: "Main Office", desc: "15 Vassar St, Cambridge", details: "Our headquarters where all the design magic happens. Open Mon-Fri, 9AM-6PM.", image: "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=400&q=80" },
-    { id: 2, pos: [42.3551, -71.0656], title: "Downtown Project", desc: "Luxury Condos", details: "A 40-story luxury residential tower with panoramic city views. Completion expected in 2027.", image: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=400&q=80" },
-    { id: 3, pos: [42.3876, -71.0995], title: "Somerville Project", desc: "Modern Townhouses", details: "Eco-friendly modern townhouses featuring rooftop gardens and smart home integration.", image: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=400&q=80" },
-    { id: 4, pos: [42.3318, -71.1212], title: "Brookline Project", desc: "Suburban Estate", details: "A sprawling 5-acre estate featuring a classic colonial design with modern amenities.", image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=400&q=80" }
+    { id: 1, pos: [17.4023, 78.4830], title: "Main Office", desc: "Himayatnagar, Hyderabad", details: "Visit our operations hub for consultation. Open 9 AM - 7 PM.", image: "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=400&q=80" }
   ];
 
   const activeLocation = locations.find(l => l.id === activeLocationId);
@@ -635,18 +570,22 @@ const Contacts = () => {
         <div className="grid grid-cols-2 gap-y-12 gap-x-8">
           <div>
             <h4 className="text-xl font-serif font-light text-brand-accent uppercase mb-4">Mail</h4>
-            <p className="text-[10px] text-brand-muted tracking-[0.2em] uppercase">mailnamecompany@gmail.com</p>
+            <p className="text-[10px] text-brand-muted tracking-[0.2em] uppercase">globalcc01@gmail.com</p>
           </div>
           <div>
             <h4 className="text-xl font-serif font-light text-brand-accent uppercase mb-4">Phone</h4>
-            <p className="text-[10px] text-brand-muted tracking-[0.2em] uppercase">+7-999-999-99-99</p>
+            <a href="tel:09849531395" className="text-[10px] text-brand-muted tracking-[0.2em] uppercase hover:text-brand-accent">+91 098495 31395</a>
           </div>
           <div>
             <h4 className="text-xl font-serif font-light text-brand-accent uppercase mb-4">Address</h4>
-            <p className="text-[10px] text-brand-muted tracking-[0.2em] uppercase leading-relaxed">Boston, 15 Vassar St, Cambridge</p>
+            <p className="text-[10px] text-brand-muted tracking-[0.2em] uppercase leading-relaxed">205, 2nd Floor, AP State Housing Board,<br />Himayatnagar,<br />Hyderabad, Telangana 500029</p>
           </div>
           <div>
-            <h4 className="text-xl font-serif font-light text-brand-accent uppercase mb-4">Social</h4>
+            <h4 className="text-xl font-serif font-light text-brand-accent uppercase mb-4">Business Hours</h4>
+            <p className="text-[10px] text-brand-muted tracking-[0.2em] uppercase leading-relaxed">Open – Closes at 7:00 PM</p>
+          </div>
+          <div className="col-span-2">
+            <h4 className="text-xl font-serif font-light text-brand-accent uppercase mb-4 pt-4">Social</h4>
             <div className="flex gap-4">
               <a href="#" className="text-brand-muted hover:text-brand-accent hover:scale-110 transition-all duration-300"><Dribbble size={18} strokeWidth={1.5} /></a>
               <a href="#" className="text-brand-muted hover:text-brand-accent hover:scale-110 transition-all duration-300"><Twitter size={18} strokeWidth={1.5} /></a>
@@ -723,9 +662,9 @@ const Contacts = () => {
               <motion.input
                 whileFocus={{ scale: 1.02, backgroundColor: "rgba(255,255,255,0.02)" }}
                 transition={{ duration: 0.2 }}
-                type="email"
+                type="tel"
                 required
-                placeholder="MAIL"
+                placeholder="PHONE"
                 className="w-full bg-transparent border border-brand-border px-6 py-4 text-[10px] tracking-[0.2em] uppercase text-white placeholder:text-brand-muted focus:outline-none focus:border-brand-accent transition-colors"
               />
               <motion.input
@@ -803,8 +742,8 @@ const Footer = () => {
         viewport={{ once: true }}
         className="w-full flex justify-center items-center select-none mb-16"
       >
-        <div className="text-[28vw] leading-[0.75] font-serif font-light text-brand-muted/30 tracking-[0.05em] flex items-start ml-[4vw]">
-          {['D', 'e', 'u', 's'].map((letter, index) => (
+        <div className="text-[20vw] lg:text-[18vw] leading-[0.75] font-serif font-light text-brand-muted/30 tracking-[0.05em] flex items-start ml-[4vw]">
+          {['P', 'R', 'I', 'S', 'M'].map((letter, index) => (
             <motion.span key={index} variants={letterVariants} className="inline-block">
               {letter}
             </motion.span>
@@ -816,7 +755,7 @@ const Footer = () => {
       </motion.div>
 
       <div className="w-full flex flex-col md:flex-row justify-between items-center text-[10px] tracking-[0.2em] text-brand-muted uppercase gap-6">
-        <div>© 2026 DEUS. ALL RIGHTS RESERVED.</div>
+        <div>© 2026 PRISM CONSTRUCTION. ALL RIGHTS RESERVED.</div>
         <div className="flex gap-8">
           <a href="#" className="group relative hover:text-brand-accent transition-colors">
             Privacy Policy
@@ -885,7 +824,7 @@ const AboutUs = () => {
       <motion.div style={{ y }} className="absolute inset-0 -top-[20%] -bottom-[20%] z-0 will-change-transform transform-gpu">
         <img
           src="https://images.unsplash.com/photo-1628624747186-a941c476b7ef?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80"
-          alt="Deus Luxury Homes"
+          alt="Prism Construction"
           className="w-full h-full object-cover object-center opacity-20"
           referrerPolicy="no-referrer"
         />
@@ -906,13 +845,13 @@ const AboutUs = () => {
             <div>
               <h3 className="text-2xl font-serif font-light text-brand-accent uppercase mb-6">Our History</h3>
               <p className="text-[10px] md:text-xs text-brand-muted tracking-[0.2em] uppercase leading-relaxed">
-                Founded in 2004, Deus Luxury Homes began with a singular vision: to redefine the landscape of luxury country estates. Over the past two decades, we have transformed from a boutique design studio into a premier architectural firm, delivering over 50 bespoke projects that stand as testaments to our commitment to excellence.
+                Prism Construction & Contracting Company is renowned as the best construction company in Hyderabad. With a professional team and a quality-focused work ethic, we establish deep trust with our clients by prioritizing top-tier structural integrity and uncompromised customer satisfaction.
               </p>
             </div>
             <div>
               <h3 className="text-2xl font-serif font-light text-brand-accent uppercase mb-6">Our Mission</h3>
               <p className="text-[10px] md:text-xs text-brand-muted tracking-[0.2em] uppercase leading-relaxed">
-                To craft unparalleled living spaces that harmonize with nature while providing the ultimate in modern luxury. We believe a home is not just a structure, but a sanctuary tailored to the unique lifestyle and aspirations of its owner.
+                To deliver premium, durable construction and modern real estate solutions. We believe a building is more than a structure—it's a foundation for trust, reflecting the highest standards of quality, safety, and modern design.
               </p>
             </div>
           </motion.div>
@@ -967,8 +906,8 @@ export default function App() {
       <Navbar />
       <main>
         <Hero />
-        <ReadyToBuy />
-        <HowWeWork />
+        <Services />
+        <WhyChooseUs />
         <MakeDream />
         <Projects />
         <Reviews />

@@ -1,21 +1,42 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# Prism Construction Website
 
-# Run and deploy your AI Studio app
+This is the front-end codebase for Prism Construction & Contracting Company, the premier construction and real estate developer in Hyderabad. The site is a premium, high-conversion landing page designed to showcase projects, build trust through reviews, and drive leads.
 
-This contains everything you need to run your app locally.
+## Technology Stack
 
-View your app in AI Studio: https://ai.studio/apps/21d64db9-b0d4-43c7-a23a-8a1bfcd97aa8
+- **Framework**: React 19 + Vite
+- **Styling**: Tailwind CSS, PostCSS (Tailwind v4)
+- **Animations**: Framer Motion & Lenis (Smooth Scrolling)
+- **Icons**: Lucide React
+- **Maps**: React-Leaflet
 
 ## Run Locally
 
-**Prerequisites:**  Node.js
-
+**Prerequisites:** Node.js (v18+)
 
 1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
-# deus-constructions
+   ```bash
+   npm install
+   ```
+
+2. Run the development server:
+   ```bash
+   npm run dev
+   ```
+
+3. Build for production:
+   ```bash
+   npm run build
+   ```
+
+## Project Structure
+
+- `src/App.tsx`: Main React component holding all sections (Hero, Services, Why Choose Us, Contacts, Reviews, etc.)
+- `src/index.css`: Global styles and Tailwind configuration
+- `index.html`: Main HTML entry point
+- `public/`: Static assets
+
+## Features
+- **Responsive Design**: Mobile-first architecture.
+- **Lead Generation**: Built-in contact form and quick-access callback buttons.
+- **Scroll Effects**: High-performance scroll animations.
